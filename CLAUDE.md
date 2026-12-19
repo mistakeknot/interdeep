@@ -4,7 +4,7 @@
 
 ## Overview
 
-Deep research plugin — 4 MCP tools (`extract_content`, `extract_batch`, `compile_report`, `research_status`), 1 skill (`deep-research`), 3 agents (`research-planner`, `source-evaluator`, `report-compiler`), 1 command (`/research`). Python MCP server with trafilatura + optional Playwright extraction. Composes with interject (search), intersynth (synthesis), interknow (knowledge), intercache (caching), interlens (thinking gaps).
+Deep research plugin — 4 MCP tools (`extract_content`, `extract_batch`, `compile_report`, `research_status`), 1 skill (`deep-research`), 3 agents (`research-planner`, `source-evaluator`, `report-compiler`), 1 command (`/research`). Python MCP server with trafilatura + optional Playwright extraction. Composes with interflux/exa (search), intersynth (synthesis), interknow (knowledge), intercache (caching), interlens (thinking gaps).
 
 ## Quick Commands
 
@@ -37,7 +37,7 @@ uv run python -c "from interdeep.extraction.hybrid import extract_hybrid; print(
 
 ## Design Decisions (Do Not Re-Ask)
 
-- Plugin owns extraction + orchestration only; search providers are interject's responsibility
+- Plugin owns extraction + orchestration only; search comes from companion plugins (interflux/exa) or built-in host tools (WebSearch / WebFetch)
 - trafilatura fast path + optional Playwright fallback (graceful degradation)
 - Host-agent-as-brain: MCP tools are stateless, orchestration intelligence lives in SKILL.md
 - GPT-Researcher is inspire + port-partially, not a dependency
