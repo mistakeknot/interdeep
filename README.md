@@ -2,7 +2,7 @@
 
 Deep research plugin for [Claude Code](https://docs.anthropic.com/en/docs/claude-code). Extracts clean content from web pages and orchestrates multi-phase research sessions that produce structured markdown reports.
 
-interdeep provides the content extraction backbone for research workflows. It pairs with companion plugins like [interject](https://github.com/mistakeknot/interject) (search) and [interknow](https://github.com/mistakeknot/interknow) (knowledge storage) for a complete research pipeline, but works standalone for extraction and report compilation.
+interdeep provides the content extraction backbone for research workflows. It pairs with companion plugins like [interflux](https://github.com/mistakeknot/interflux) (Exa web search) and [interknow](https://github.com/mistakeknot/interknow) (knowledge storage) for a complete research pipeline, but works standalone for extraction and report compilation.
 
 ## Installation
 
@@ -52,7 +52,7 @@ commands/research.md       # /research slash command
 
 ## Design Decisions
 
-- **Extraction + orchestration only** — interdeep does not own search. Search providers come from companion plugins (interject, interflux/exa).
+- **Extraction + orchestration only** — interdeep does not own search. Search comes from companion plugins (interflux/exa) or built-in host tools (WebSearch / WebFetch).
 - **trafilatura-first** — Fast path handles most pages. Playwright is an optional fallback for JavaScript-heavy sites, not a requirement.
 - **Host-agent-as-brain** — MCP tools are stateless utilities. Research intelligence lives in the skill definition and agent prompts, executed by Claude as the host agent.
 - **Graceful degradation** — Every component works standalone. Missing companion plugins reduce capability, they do not break the pipeline.
